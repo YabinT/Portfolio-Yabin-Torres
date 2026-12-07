@@ -528,7 +528,7 @@ nav {
 }
 
 /* -- SERVICES CARDS (home) ------------------------------ */
-/* The home only introduces the offer; the full cards live on services.html.
+/* The home introduces the offer; each card opens its page in services/.
    Image, heavy title, short paragraph, arrow link — in that order. */
 .services-cards {
   max-width: var(--grid-max);
@@ -585,7 +585,7 @@ nav {
 
 .service-card-link:hover { color: var(--color-mint); }
 
-/* -- PAGE HEAD (services.html) -------------------------- */
+/* -- PAGE HEAD (inner pages) ---------------------------- */
 .page-head {
   padding: var(--space-3xl) var(--pad-x) var(--space-2xl);
 }
@@ -623,6 +623,58 @@ nav {
 .feed-header {
   max-width: 1440px;
   margin: 0 auto var(--space-2xl);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md) var(--space-xl);
+}
+
+/* -- WORK FILTER ---------------------------------------------
+   Built by js/work-filter.js from the tiles' data-disciplines. Same pill
+   shape and mint border as the tag chips on the thumbnails, so the button
+   and the chip it filters by read as the same thing. */
+.work-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.work-filter-btn {
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: #FFFFFF;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.work-filter-btn:hover { border-color: var(--color-mint); }
+
+.work-filter-btn:focus-visible {
+  outline: 2px solid var(--color-mint);
+  outline-offset: 2px;
+}
+
+.work-filter-btn[aria-pressed="true"] {
+  background: var(--color-mint);
+  border-color: var(--color-mint);
+  color: #0F0F0E;
+}
+
+.feed-tile[hidden] { display: none; }
+
+.feed-tile.is-entering { animation: feed-tile-in 0.35s ease both; }
+
+@keyframes feed-tile-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
 }
 
 .feed-heading {
@@ -633,9 +685,8 @@ nav {
 
 /* -- TILE TAGS -----------------------------------------------
    The disciplines a piece of work belongs to, laid over the top right of
-   its image. A filter menu was tried here first and lost: the masonry is
-   the point, and hiding two thirds of it to answer "is there any branding
-   in there?" costs more than it returns. */
+   its image. The filter above the masonry (.work-filter) filters by these
+   same disciplines. */
 .feed-tags {
   list-style: none;
   position: absolute;
@@ -995,7 +1046,7 @@ nav {
   .services .services-heading br { display: none; }
 
   /* Four stacked cards pushed the work ~3,300px down. Here they become a
-     list of tappable rows — the paragraphs live on services.html anyway. */
+     list of tappable rows — the full text lives on each services/ page. */
   .services-cards { grid-template-columns: 1fr; gap: 0; margin-top: var(--space-xl); }
 
   .service-card {
@@ -1057,7 +1108,7 @@ nav {
 }
 
 /* -- BIO PAGE (bio.html) --------------------------------- */
-/* Same bones as the services page: page-head on top, then sections under a
+/* Same bones as the other inner pages: page-head on top, then sections under a
    rule, each holding the inset width the home grids use. */
 .bio-section {
   padding: var(--space-2xl) var(--pad-x);

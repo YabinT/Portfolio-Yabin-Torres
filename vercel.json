@@ -10,6 +10,11 @@
       "statusCode": 301
     },
     {
+      "source": "/services.html",
+      "destination": "/#services",
+      "statusCode": 301
+    },
+    {
       "source": "/cases/resilienciaenuncaja-mockup.html",
       "destination": "/cases/resilienciaenuncaja.html",
       "statusCode": 301

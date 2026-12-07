@@ -30,7 +30,6 @@ module.exports = function (eleventyConfig) {
   // on the next build without touching it.
   eleventyConfig.addGlobalData("sitemapUrls", [
     "/",
-    "/services.html",
     ...servicePages.map((file) => `/services/${file}`),
     "/audit.html",
     "/bio.html",
