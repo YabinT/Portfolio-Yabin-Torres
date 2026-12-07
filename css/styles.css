@@ -278,6 +278,148 @@ nav {
   to { stroke-dashoffset: -80; }
 }
 
+/* -- BUBBLES HERO (home) -------------------------------- */
+/* One bubble per discipline, sized by how many projects use it, linked
+   wherever two disciplines share a project. js/bubbles-hero.js makes them
+   float and turns each into the filter of Selected work; until it runs (or
+   without JS) they sit in a row and link to #work. */
+.hb-net {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: var(--space-xl) var(--pad-x) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  touch-action: pan-y;
+}
+
+.hb-net.is-live { display: block; }
+
+/* Same dashed, drifting lines as the first version. */
+.hb-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hb-lines line {
+  stroke: rgba(237, 236, 232, 0.18);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 8 12;
+  animation: hbLineDrift 18s linear infinite;
+  transition: stroke 0.3s ease, opacity 0.3s ease;
+}
+
+.hb-lines line.is-lit { stroke: var(--color-mint); }
+.hb-lines line.is-dim { opacity: 0.3; }
+
+@keyframes hbLineDrift { to { stroke-dashoffset: -80; } }
+
+/* --d (0–1) is set by the script from the project count. */
+.hb-bubble {
+  --size: calc(var(--d, 0.75) * min(19vw, 30svh));
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  flex-shrink: 0;
+  border: 1px solid #FFFFFF;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.4);
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    opacity 0.25s ease,
+    box-shadow 0.35s ease,
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hb-net.is-live .hb-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: grab;
+  will-change: transform;
+}
+
+.hb-net.is-live .hb-bubble.is-dragging { cursor: grabbing; }
+
+.hb-label {
+  font-size: clamp(15px, calc(var(--size) * 0.11), 32px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.hb-count {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.hb-count:empty { display: none; }
+
+.hb-bubble:hover,
+.hb-bubble:focus-visible {
+  border-color: var(--color-mint);
+  box-shadow: 0 0 0 5px rgba(37, 196, 126, 0.1), 0 30px 72px rgba(0, 0, 0, 0.6);
+  scale: 1.05;
+  outline: none;
+  z-index: 2;
+}
+
+.hb-net:has(.hb-bubble:hover) .hb-bubble:not(:hover) { opacity: 0.35; }
+
+.hb-bubble.is-active {
+  background: var(--color-mint);
+  border-color: var(--color-mint);
+  color: #0F0F0E;
+}
+
+.hb-bubble.is-active .hb-count { opacity: 0.75; }
+
+.hb-caption {
+  min-height: 3em;
+  max-width: 60ch;
+  margin: var(--space-md) auto var(--space-lg);
+  padding: 0 var(--pad-x);
+  text-align: center;
+  font-size: var(--text-body);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.hb-caption strong { color: #FFFFFF; font-weight: 500; }
+
+@media (max-width: 900px) {
+  .hero.hb { height: auto; min-height: 0; }
+  .hb-net { flex: none; min-height: 380px; gap: var(--space-md); }
+  .hb-net.is-live { height: 66svh; max-height: 600px; }
+  .hb-bubble { --size: calc(var(--d, 0.75) * 38vw); padding: 12px; }
+  .hb-caption { min-height: 4.5em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-lines line { animation: none; }
+}
+
 /* -- HERO SCROLL CUE ------------------------------------ */
 .hero-scroll-cue {
   position: absolute;
