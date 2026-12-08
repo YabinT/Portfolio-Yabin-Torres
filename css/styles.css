@@ -368,11 +368,24 @@ nav {
   line-height: 1.05;
 }
 
+/* The project count only shows on hover or keyboard focus. At rest it takes
+   no room, so the name sits centred; it opens below the name as it fades in. */
 .hb-count {
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  opacity: 0;
+  max-height: 0;
+  margin-top: -6px;
+  overflow: hidden;
+  transition: opacity 0.25s ease, max-height 0.25s ease, margin-top 0.25s ease;
+}
+
+.hb-bubble:hover .hb-count,
+.hb-bubble:focus-visible .hb-count {
   opacity: 0.6;
+  max-height: 2em;
+  margin-top: 0;
 }
 
 .hb-count:empty { display: none; }
@@ -386,7 +399,19 @@ nav {
   z-index: 2;
 }
 
-.hb-net:has(.hb-bubble:hover) .hb-bubble:not(:hover) { opacity: 0.35; }
+/* Dim the other bubbles by their text and border, not by opacity: the fill
+   stays solid, so the lines behind never show through a name. */
+.hb-net:has(.hb-bubble:hover) .hb-bubble:not(:hover) {
+  color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.15);
+}
+
+.hb-net:has(.hb-bubble:hover) .hb-bubble.is-active:not(:hover) {
+  background: color-mix(in srgb, var(--color-mint) 35%, var(--color-surface));
+  border-color: color-mix(in srgb, var(--color-mint) 35%, var(--color-surface));
+  color: rgba(15, 15, 14, 0.6);
+}
 
 .hb-bubble.is-active {
   background: var(--color-mint);
@@ -394,7 +419,8 @@ nav {
   color: #0F0F0E;
 }
 
-.hb-bubble.is-active .hb-count { opacity: 0.75; }
+.hb-bubble.is-active:hover .hb-count,
+.hb-bubble.is-active:focus-visible .hb-count { opacity: 0.75; }
 
 .hb-caption {
   min-height: 3em;
