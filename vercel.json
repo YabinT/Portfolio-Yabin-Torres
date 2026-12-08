@@ -25,6 +25,11 @@
       "statusCode": 301
     },
     {
+      "source": "/cases/newsletter-arise(\\.html)?",
+      "destination": "/cases/newsletter-unidosporellxs.html",
+      "statusCode": 301
+    },
+    {
       "source": "/cases/resilienciaenuncaja(/.*)?",
       "destination": "/cases/resilienciaenuncaja.html",
       "statusCode": 301
