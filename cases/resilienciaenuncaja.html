@@ -15,6 +15,27 @@ card:
        This composite is wider than tall, so it gets 10% over the other cases. */
     .hero-project-logo { max-width: 559px; }
     @media (max-width: 560px) { .hero-project-logo { max-width: 145px; } }
+    /* Second stage (2026-11): phone frames and landscape trios. */
+    /* Every image in this case keeps its own height: no fixed box, no crop. */
+    .img-trio-item { height: auto; max-height: none; }
+    .v2-phones { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: 60px; }
+    .v2-phone-frame { overflow: hidden; border-radius: 24px; box-shadow: 0 12px 40px rgba(0,0,0,0.18); cursor: zoom-in; }
+    .v2-phone-frame img { width: 100%; height: auto; display: block; }
+    .v2-note { font-family: var(--font-mono); font-size: var(--type-caption); color: var(--mint); margin-top: 14px; }
+    @media (max-width: 560px) {
+      .v2-phones { gap: 16px; }
+      .v2-phone-frame { border-radius: 14px; }
+    }
+    /* Screens board: wireframe, desktop and phone side by side. */
+    .v2-board { display: grid; grid-template-columns: 1fr 2.4fr 1fr; gap: 40px; align-items: start; background: #0a0a0a; padding: 48px; border-radius: 2px; }
+    .v2-board__col { display: flex; flex-direction: column; gap: 14px; margin: 0; min-width: 0; }
+    .v2-board__label { font-family: var(--font-mono); font-size: var(--type-caption); line-height: 1.4; color: var(--mint); min-height: 2.8em; }
+    .v2-board__screen { background: #fff; overflow: hidden; border-radius: 2px; cursor: zoom-in; }
+    .v2-board__screen img { width: 100%; height: auto; display: block; }
+    @media (max-width: 900px) {
+      .v2-board { grid-template-columns: 1fr 1fr; padding: 20px; gap: 20px; }
+      .v2-board__col:nth-child(2) { grid-column: 1 / -1; order: -1; }
+    }
   </style>
 {% endblock %}
 
@@ -35,7 +56,7 @@ card:
   <section class="hero-intro wrap reveal">
     <div class="hero-intro-grid">
       <div class="hero-visual">
-        <img src="../assets/images/resilienciaenuncaja/hero-screens.webp" alt="Diagnostic results on desktop and the homepage on mobile" class="hero-project-logo" />
+        <img src="../assets/images/resilienciaenuncaja/hero-screens.webp" alt="The new homepage on desktop and the start of its step-by-step path on mobile" class="hero-project-logo" />
       </div>
       <div class="hero-content">
         <h1 class="hero-title">Resiliencia<br>en una caja</h1>
@@ -280,12 +301,12 @@ card:
             <li class="flow-branch-card">
               <span class="flow-kicker">Drop-off</span>
               <strong>Abandonment</strong>
-              <p>Users who leave mid-assessment — tracked in GA4 as incomplete form starts.</p>
+              <p>People who leave before finishing. The labeled steps and progress bar are there to keep the end in sight.</p>
             </li>
             <li class="flow-branch-card">
               <span class="flow-kicker">Re-entry</span>
               <strong>Email Re-engagement</strong>
-              <p>Mailchimp sequence re-surfaces the platform and invites the user back to complete.</p>
+              <p>A reminder email invites people back to finish their diagnosis.</p>
             </li>
           </ol>
         </div>
@@ -366,25 +387,94 @@ card:
     </div>
   </section>
 
-  <!-- -- 03 HOMEPAGE · TEXT ------------------------------------- -->
+  <!-- -- 03 HOMEPAGE · TEXT ------------------------------------ -->
   <section class="section section-panel wrap reveal">
     <div class="section-split">
       <div class="section-left">
-        <h2 class="section-heading">Purpose, trust, and one clear action</h2>
+        <h2 class="section-heading">Designed as a tool to help small businesses in Mexico face emergencies</h2>
       </div>
       <div class="section-body">
-        <p>The original homepage described the platform in language written for a grant report. Technically accurate, functionally invisible. A visitor arriving for the first time had no way to understand what Resiliencia en una Caja was, why it existed, or what they were supposed to do.</p>
-        <p>The redesign was structured around three jobs: communicate purpose immediately — a direct question in the hero replacing the mission statement; establish trust — a partner logo row making the institutional backing visible on the first screen; and make the next step clear — a single CTA pointing to the self-assessment. The six resilience behaviors were rewritten from module titles into plain-language outcomes.</p>
+        <p>Business owners reach the platform through a workshop, their municipality or a partner organisation they already trust. The home builds on that trust: it shows how long the diagnosis takes, what they get from it and who stands behind it, so starting feels like the natural next step.</p>
+        <p>Before deciding what the page should say, I listed the questions a business owner asks before starting something new: how long does it take, what do I get, why is it free, who is behind it, and has someone like me already done it. Each part of the home answers one of them.</p>
       </div>
     </div>
   </section>
 
-  <!-- -- 03 HOMEPAGE · MEDIA ------------------------------------ -->
+  <!-- -- 03 HOMEPAGE · SCREENS BOARD ------------------------- -->
   <section class="section-panel section-panel--media wrap reveal">
-    <div class="js-lightbox js-lightbox-wide">
-      <img class="img-full-width" src="../assets/images/resilienciaenuncaja/home-resilienciaenunacaja.jpg" alt="Homepage final — Resiliencia en una Caja" />
+    <div class="v2-board" aria-label="The homepage: approved wireframe, desktop and phone">
+      <figure class="v2-board__col">
+        <figcaption class="v2-board__label">Wireframe · approved by ARISE Mx, Oct 2026</figcaption>
+        <div class="v2-board__screen js-lightbox"><img src="../assets/images/resilienciaenuncaja/v2-board-home-wireframe.jpg" alt="Low-fidelity wireframe of the homepage with the approved copy" loading="lazy" /></div>
+      </figure>
+      <figure class="v2-board__col">
+        <figcaption class="v2-board__label">Desktop · live since Nov 2026</figcaption>
+        <div class="v2-board__screen js-lightbox js-lightbox-wide"><img src="../assets/images/resilienciaenuncaja/v2-board-home-desktop-top.jpg" alt="Homepage on desktop: header and first screen" loading="lazy" /><img src="../assets/images/resilienciaenuncaja/v2-board-home-desktop.jpg" alt="Homepage on desktop: the path, stories, workshops, partners and newsletter" loading="lazy" /></div>
+      </figure>
+      <figure class="v2-board__col">
+        <figcaption class="v2-board__label">Phone</figcaption>
+        <div class="v2-board__screen js-lightbox"><img src="../assets/images/resilienciaenuncaja/v2-board-home-mobile-top.jpg" alt="Homepage on a phone: first screen" loading="lazy" /><img src="../assets/images/resilienciaenuncaja/v2-board-home-mobile.jpg" alt="Homepage on a phone: the rest of the page" loading="lazy" /></div>
+      </figure>
     </div>
   </section>
+
+  <!-- -- 03 HOMEPAGE · EXPLORATION TEXT ------------------------ -->
+  <section class="section section-panel wrap reveal">
+    <div class="section-split">
+      <div class="section-left">
+        <h2 class="section-heading">One page, several directions</h2>
+      </div>
+      <div class="section-body">
+        <p>I explored the home in several directions, each one built around a different answer: showing the result before asking for anything, telling the story of a business owner who already did it, or turning the page into a path from the first visit to the first course.</p>
+        <p>After a review with ARISE Mx and The UPS Foundation team, the final version joins two of them: the result stays in sight, and the path becomes the structure of the page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- -- 03 HOMEPAGE · EXPLORATION MEDIA ----------------------- -->
+  <section class="section-panel section-panel--media wrap reveal">
+    <div class="img-trio v2-trio">
+      <figure class="img-trio-figure">
+        <div class="img-trio-item js-lightbox js-lightbox-wide">
+          <img src="../assets/images/resilienciaenuncaja/v2-explore-resultado.jpg" alt="Exploration 1: the diagnosis result shown on the first screen" loading="lazy" />
+        </div>
+        <figcaption>01 · The result in sight</figcaption>
+      </figure>
+      <figure class="img-trio-figure">
+        <div class="img-trio-item js-lightbox js-lightbox-wide">
+          <img src="../assets/images/resilienciaenuncaja/v2-explore-camino.jpg" alt="Exploration 2: the page as a path of stations" loading="lazy" />
+        </div>
+        <figcaption>02 · The path</figcaption>
+      </figure>
+      <figure class="img-trio-figure">
+        <div class="img-trio-item js-lightbox js-lightbox-wide">
+          <img src="../assets/images/resilienciaenuncaja/v2-explore-resultado-camino.jpg" alt="Exploration 3: the result and the path combined" loading="lazy" />
+        </div>
+        <figcaption>03 · Result and path combined</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- -- 03 HOMEPAGE · PATH TEXT -------------------------------- -->
+  <section class="section section-panel wrap reveal">
+    <div class="section-split">
+      <div class="section-left">
+        <h2 class="section-heading">Three stops and one action</h2>
+      </div>
+      <div class="section-body">
+        <p>The approved home is a single route with three stops: take the diagnosis in 10 minutes, receive your results in 10 areas, take the courses. A line drawn as you scroll joins the stops and ends at the one call to action on the page, &ldquo;Hacer mi diagn&oacute;stico gratis&rdquo;.</p>
+        <p>The second stop shows an example of the real results screen, so people see what they will get before giving anything. Further down, the partners band separates who runs the initiative from who supports it, which answers why the tool is free. With reduced motion turned on, the page stays still and every stop is visible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- -- 03 HOMEPAGE · PATH MEDIA ------------------------------- -->
+  <section class="section-panel section-panel--media wrap reveal">
+    <div class="js-lightbox js-lightbox-wide">
+      <img class="img-full-width" src="../assets/images/resilienciaenuncaja/v2-home-path.jpg" alt="The path on the homepage: diagnosis in 10 minutes, results in 10 areas, courses, and the call to action" loading="lazy" />
+    </div>
+  </section>
+
 
   <!-- -- 04 SELF-ASSESSMENT · TEXT ------------------------------ -->
   <section class="section section-panel wrap reveal context-section">
@@ -393,8 +483,8 @@ card:
         <h2 class="section-heading">26 questions, 73 submissions. Where the funnel broke</h2>
       </div>
       <div class="section-body">
-        <p>The self-assessment had been live for nearly a year, built in WPForms. Seventy-three people had completed it. None of them received a result. The form had expired without anyone noticing, touch targets on mobile were 23px, and there was no progress indicator — no way for a user to know how far through they were or what completing it would give them.</p>
-        <p>The rebuild moved to Fluent Forms. The questionnaire was restructured into 13 labeled steps with a visible progress bar, with each question mapped to one of the ten learning modules. The scoring logic was rebuilt so that on completion, a user receives an actual result — a percentage score per pillar, a reading of where their business is strong and where it's exposed. The form went from a dead end to the first meaningful output the platform had ever delivered.</p>
+        <p>Seventy-three people had completed the self-assessment, and none of them received a result. On a phone the answer buttons were 23px tall, and nothing told people how far along they were or what they would get at the end.</p>
+        <p>I redesigned the questionnaire as 13 labeled steps with a visible progress bar and one topic per step. Each question maps to one of the ten learning modules, and I designed the scoring so that finishing gives an immediate result: a score per pillar and a reading of where the business is strong and where it is exposed. The last screen became the first thing the platform gave back.</p>
       </div>
     </div>
   </section>
@@ -567,7 +657,7 @@ card:
       </div>
       <div class="section-body">
         <p>The four metrics The UPS Foundation set as success criteria all have answers now. In the seven months since the redesign launched, 1,384 people reached the platform across 7 countries. Of those, 213 completed the self-assessment — with a 92.6% completion rate among users who started it. Sixty-three moved from their score into the learning path. Every submission produced a result. Before the rebuild, 73 had produced none.</p>
-        <p>What I'm proud of: the results screen is the first meaningful output this platform ever gave a user. It was designed and shipped without a developer. What I'd do differently: test the self-assessment with real SME owners before rebuilding it, start the brand process earlier, and redesign the course pages — the work that gets people to the learning path improved; what happens inside it is the next brief.</p>
+        <p>What I'm proud of: the results screen is the first thing the platform ever gave back to the people who used it. What I'd do differently: test the self-assessment with real SME owners before rebuilding it, start the brand process earlier, and redesign the course pages — the work that gets people to the learning path improved; what happens inside it is the next brief.</p>
       </div>
     </div>
   </section>
@@ -595,6 +685,203 @@ card:
         <span class="kpi-stat">63</span>
         <p>Users who moved from their score into a recommended course module.</p>
       </article>
+    </div>
+  </section>
+
+  <!-- ===== SECOND STAGE · WORKSHOPS, RESOURCES, SYSTEM ======= -->
+
+  <!-- -- 08 WORKSHOPS · TEXT ---------------------------------- -->
+  <section class="section section-panel wrap reveal context-section">
+    <div class="section-split">
+      <div class="section-left">
+        <h2 class="section-heading">From an events calendar to a library of recorded workshops</h2>
+      </div>
+      <div class="section-body">
+        <p>The platform had already held twenty live sessions with specialists, some longer than three hours. Each one lived as an event that announced a date, and after that date it had nothing more to offer. I redesigned /talleres/ as a library that also announces: every session becomes a page with its recording, what it covers, what you take away and a next step into a course.</p>
+        <p>One content rule shaped every page: each block shows only the information that exists. If a session has no speaker photo or no list of takeaways, the layout closes around what is there instead of showing a placeholder. Every session is free to watch, without creating an account.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- -- 08 WORKSHOPS · LISTING -------------------------------- -->
+  <section class="section-panel section-panel--media wrap reveal">
+    <div class="js-lightbox js-lightbox-wide">
+      <img class="img-full-width" src="../assets/images/resilienciaenuncaja/v2-talleres-desktop.jpg" alt="The /talleres/ page: open call, search, topic filters and recorded sessions with their duration" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- -- 08 WORKSHOPS · SESSION PAGE TEXT ---------------------- -->
+  <section class="section section-panel wrap reveal">
+    <div class="section-split">
+      <div class="section-left">
+        <h2 class="section-heading">The recording first</h2>
+      </div>
+      <div class="section-body">
+        <p>On the session page the video sits right below the title, next to the duration, the date and the topic. Aligning the video with the side panel moved the player from 626 to 229 pixels from the top, inside the first screen.</p>
+        <p>Below it, three blocks in plain language: what the session is about, what you take away, and a single next step into the related course. Sessions that belong to a series point to the next part first, and only the last one leads to the course.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- -- 08 WORKSHOPS · SESSION PAGE MEDIA --------------------- -->
+  <section class="section-panel section-panel--media wrap reveal">
+    <div class="js-lightbox js-lightbox-wide">
+      <img class="img-full-width" src="../assets/images/resilienciaenuncaja/v2-talleres-ficha.jpg" alt="A session page: title, video, duration and topic, what it covers, what you take away and the next step into a course" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- -- 08 WORKSHOPS · UPCOMING TEXT -------------------------- -->
+  <section class="section section-panel wrap reveal">
+    <div class="section-split">
+      <div class="section-left">
+        <h2 class="section-heading">A place for the next session</h2>
+      </div>
+      <div class="section-body">
+        <p>Upcoming sessions needed a place that works with one event or with fifteen. I tested three layouts: next to the title, as a horizontal band and as a grid. Next to the title, three sessions made the block twice as tall as the header; the grid cropped the posters and their partner logos.</p>
+        <p>The horizontal band went live first. When the number of events grew, ARISE Mx chose a carousel built on the same approved card, because it takes the same space with two events as with fifteen. It pauses on hover, on focus and when it leaves the screen, and it respects reduced motion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- -- 08 WORKSHOPS · VARIANTS ------------------------------- -->
+  <section class="section-panel section-panel--media wrap reveal">
+    <div class="img-trio v2-trio">
+      <figure class="img-trio-figure">
+        <div class="img-trio-item js-lightbox js-lightbox-wide">
+          <img src="../assets/images/resilienciaenuncaja/v2-talleres-var-a.jpg" alt="Variant A: the next session next to the title" loading="lazy" />
+        </div>
+        <figcaption>A · Next to the title</figcaption>
+      </figure>
+      <figure class="img-trio-figure">
+        <div class="img-trio-item js-lightbox js-lightbox-wide">
+          <img src="../assets/images/resilienciaenuncaja/v2-talleres-var-b.jpg" alt="Variant B: upcoming sessions as a horizontal band" loading="lazy" />
+        </div>
+        <figcaption>B · Horizontal band</figcaption>
+      </figure>
+      <figure class="img-trio-figure">
+        <div class="img-trio-item js-lightbox js-lightbox-wide">
+          <img src="../assets/images/resilienciaenuncaja/v2-talleres-var-c.jpg" alt="Variant C: upcoming sessions as a grid of posters" loading="lazy" />
+        </div>
+        <figcaption>C · Grid</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- -- 09 RESOURCES · TEXT ----------------------------------- -->
+  <section class="section section-panel wrap reveal context-section">
+    <div class="section-split">
+      <div class="section-left">
+        <h2 class="section-heading">A resource library that fits in one hand</h2>
+      </div>
+      <div class="section-body">
+        <p>The library holds 26 guides, templates and presentations from Mexico, Honduras and Colombia. Its first version was approved on desktop, and on a phone it became that same layout in a single column: the filters took 350 of the 844 pixels of the screen, each card measured 690 pixels, and the download button sat 3,282 pixels down the page.</p>
+        <p>I redesigned it for the phone around three patterns. The filters fold behind one button with a counter of active filters. The card replaces the simulated cover with a 56-pixel band in the colour of its topic. On the resource page, the download card moves to the top, while screen readers still read the article first.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- -- 09 RESOURCES · BEFORE / AFTER ------------------------- -->
+  <section class="section-panel section-panel--media wrap reveal">
+    <div class="v2-phones">
+      <figure class="img-trio-figure">
+        <div class="v2-phone-frame js-lightbox"><img src="../assets/images/resilienciaenuncaja/v2-recursos-before-mobile.jpg" alt="Before: the library on a phone, with open filters and tall cards" loading="lazy" /></div>
+        <figcaption>Before · the desktop layout in one column</figcaption>
+      </figure>
+      <figure class="img-trio-figure">
+        <div class="v2-phone-frame js-lightbox"><img src="../assets/images/resilienciaenuncaja/v2-recursos-after-mobile.jpg" alt="After: search and a Filters button, compact cards" loading="lazy" /></div>
+        <figcaption>After · filters folded, compact cards</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- -- 09 RESOURCES · NUMBERS -------------------------------- -->
+  <section class="section-panel section-panel--media wrap reveal">
+    <div class="kpi-grid" aria-label="Mobile layout before and after the redesign">
+      <article class="kpi-card">
+        <span class="kpi-index">Filters</span>
+        <span class="kpi-stat">73 px</span>
+        <p>Height of the filter bar on a phone, down from 350.</p>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-index">Card</span>
+        <span class="kpi-stat">285 px</span>
+        <p>Height of each resource card, down from 690.</p>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-index">Page</span>
+        <span class="kpi-stat">7,769 px</span>
+        <p>Length of the library on a phone, down from 14,659.</p>
+      </article>
+      <article class="kpi-card kpi-card--highlight">
+        <span class="kpi-index">Download</span>
+        <span class="kpi-stat">734 px</span>
+        <p>Distance from the top to the download button, down from 3,282.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- -- 09 RESOURCES · RESOURCE PAGE --------------------------- -->
+  <section class="section-panel section-panel--media wrap reveal">
+    <div class="v2-phones">
+      <figure class="img-trio-figure">
+        <div class="v2-phone-frame js-lightbox"><img src="../assets/images/resilienciaenuncaja/v2-recursos-ficha-before-mobile.jpg" alt="Before: the resource page on a phone" loading="lazy" /></div>
+        <figcaption>Resource page · before</figcaption>
+      </figure>
+      <figure class="img-trio-figure">
+        <div class="v2-phone-frame js-lightbox"><img src="../assets/images/resilienciaenuncaja/v2-recursos-ficha-mobile.jpg" alt="After: the resource page on a phone with the download card first" loading="lazy" /></div>
+        <figcaption>Resource page · download first</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- -- 10 DESIGN SYSTEM · TEXT ------------------------------- -->
+  <section class="section section-panel wrap reveal context-section">
+    <div class="section-split">
+      <div class="section-left">
+        <h2 class="section-heading">One system behind every page</h2>
+      </div>
+      <div class="section-body">
+        <p>The three pages were designed inside a shared system, not one page at a time: tokens named by their role, components and layout primitives, all with their own prefix so they live next to the learning platform and the theme without breaking either one.</p>
+        <p>The library came first, and most of the components were born there. When the workshops and the home arrived, the cards, badges, buttons and mobile patterns were already decided, so each new page started from what people had already used.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- -- 10 DESIGN SYSTEM · NUMBERS ---------------------------- -->
+  <section class="section-panel section-panel--media wrap reveal">
+    <div class="kpi-grid" aria-label="The RIAB design system in numbers">
+      <article class="kpi-card">
+        <span class="kpi-index">Tokens</span>
+        <span class="kpi-stat">110</span>
+        <p>Colour, type, spacing and radius, named by role.</p>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-index">Components</span>
+        <span class="kpi-stat">10</span>
+        <p>Card, badge, button, chip, call to action and more.</p>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-index">Layout</span>
+        <span class="kpi-stat">3</span>
+        <p>Container, grid and stack, shared by every page.</p>
+      </article>
+      <article class="kpi-card kpi-card--highlight">
+        <span class="kpi-index">Born in the library</span>
+        <span class="kpi-stat">8 of 10</span>
+        <p>Components first designed for /recursos/ and reused across the site.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- -- 11 WHAT COMES NEXT · TEXT ------------------------------ -->
+  <section class="section section-panel context-section wrap reveal">
+    <div class="section-split">
+      <div class="section-left">
+        <h2 class="section-heading">What comes next</h2>
+      </div>
+      <div class="section-body">
+        <p>The library went live in July 2026, the workshops in October and the new home in November. Clicks on the diagnosis buttons, resource views and downloads are now measured, so the next review will show how the new pages carry people from their first visit to their first course.</p>
+      </div>
     </div>
   </section>
 
